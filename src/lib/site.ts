@@ -19,6 +19,11 @@ export const site = {
     'Quantity surveyors and cost consultants for homeowners, architects and contractors in London, the South East and Scotland, with offices in London and Glasgow.',
   companyNumber: '12848166',
   companyJurisdiction: 'England & Wales',
+  /** Google Business Profiles (Maps share links), London then Glasgow. */
+  googleProfiles: [
+    'https://maps.app.goo.gl/fEPxEwS93hDvBzA19',
+    'https://maps.app.goo.gl/8Q3QsxKERpTfZ1gu7',
+  ],
   companiesHouseUrl:
     'https://find-and-update.company-information.service.gov.uk/company/12848166',
 } as const
@@ -43,7 +48,7 @@ export const offices = [
     city: 'Glasgow',
     phone: '0141 461 9997',
     phoneHref: '+441414619997',
-    note: 'Serving Scotland including the Highlands',
+    note: '15 Candleriggs, Glasgow G1 1TQ. Serving Scotland including the Highlands',
   },
 ] as const
 

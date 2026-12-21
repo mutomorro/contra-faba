@@ -1,0 +1,180 @@
+---
+import type { GetStaticPaths } from 'astro'
+import { getCollection, render, type CollectionEntry } from 'astro:content'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import PageHero from '@/components/PageHero.astro'
+import ProjectCard from '@/components/ProjectCard.astro'
+import CtaBand from '@/components/CtaBand.astro'
+import { site, offices } from '@/lib/site'
+
+interface Props {
+  location: CollectionEntry<'locations'>
+  related: CollectionEntry<'locations'>[]
+}
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const locations = await getCollection('locations')
+  return locations.map((location) => ({
+    params: { location: location.id },
+    props: {
+      location,
+      related: locations.filter((l) => location.data.related.includes(l.id)),
+    },
+  }))
+}
+
+const { location, related } = Astro.props
+const { data } = location
+const { Content } = await render(location)
+const pageUrl = `${site.url}/${location.id}/`
+
+const office = offices.find((o) => o.city === data.office)!
+
+const projects = (
+  await getCollection('projects', (p) => data.projectLocations.includes(p.data.location))
+).sort(
+  (a, b) =>
+    Number(b.data.featured) - Number(a.data.featured) ||
+    b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf()
+)
+
+const services = (
+  await getCollection('services', ({ data }) => data.listOnServicesPage)
+).sort((a, b) => a.data.order - b.data.order)
+
+const serviceNode = {
+  '@type': 'Service',
+  '@id': `${pageUrl}#service`,
+  name: data.metaTitle,
+  description: data.metaDescription,
+  url: pageUrl,
+  serviceType: 'Quantity surveying and construction cost consultancy',
+  provider: { '@id': `${site.url}/#organization` },
+  areaServed: data.areasCovered.map((name) => ({ '@type': 'Place', name })),
+}
+---
+
+<BaseLayout
+  title={data.metaTitle}
+  description={data.metaDescription}
+  jsonLd={[serviceNode]}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: data.eyebrow, path: `/${location.id}/` },
+  ]}
+>
+  <PageHero eyebrow={data.eyebrow} title={data.title}>
+    {data.intro}
+    <span class="mt-8 flex flex-wrap gap-4">
+      <a href={`tel:${office.phoneHref}`} class="btn btn-primary">Call {office.phone}</a>
+      <a href="/contact/" class="btn btn-secondary">Send a Message</a>
+    </span>
+  </PageHero>
+
+  <section class="bg-cream py-20 lg:py-28">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-16 px-6 lg:grid-cols-3 lg:px-8">
+      <article class="prose-body lg:col-span-2">
+        <Content />
+      </article>
+
+      <aside class="space-y-8">
+        <div class="card p-8">
+          <h2 class="eyebrow mb-4 text-xs">Areas we cover</h2>
+          <ul class="space-y-2 text-sm text-ink-muted">
+            {data.areasCovered.map((area) => <li>{area}</li>)}
+          </ul>
+          <p class="mt-6 border-t border-ink/10 pt-6 text-sm text-ink-muted">
+            {office.city} office<br />
+            <a href={`tel:${office.phoneHref}`} class="font-semibold text-ink hover:text-teal">
+              {office.phone}
+            </a>
+          </p>
+        </div>
+
+        <div class="card p-8">
+          <h2 class="eyebrow mb-4 text-xs">Our services</h2>
+          <ul class="space-y-3 text-sm">
+            {
+              services.map((service) => (
+                <li>
+                  <a
+                    href={`/services/${service.id}/`}
+                    class="text-teal underline-offset-4 hover:underline"
+                  >
+                    {service.data.title}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        {
+          related.length > 0 && (
+            <div class="card p-8">
+              <h2 class="eyebrow mb-4 text-xs">Also covering</h2>
+              <ul class="space-y-3 text-sm">
+                {related.map((other) => (
+                  <li>
+                    <a
+                      href={`/${other.id}/`}
+                      class="text-teal underline-offset-4 hover:underline"
+                    >
+                      {other.data.eyebrow}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </aside>
+    </div>
+  </section>
+
+  {
+    projects.length > 0 && (
+      <section class="bg-peach-light py-20 lg:py-28">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+          <div class="mb-12 max-w-2xl">
+            <p class="section-label">Our work</p>
+            <h2 class="mt-4">Projects in {data.eyebrow}</h2>
+          </div>
+          <ul class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {projects.map((project) => (
+              <li class="flex">
+                <ProjectCard project={project} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    data.faqs.length > 0 && (
+      <section class="bg-cream py-20 lg:py-28">
+        <div class="mx-auto max-w-3xl px-6 lg:px-8">
+          <p class="section-label">Questions</p>
+          <h2 class="mt-4 mb-10">Frequently asked questions</h2>
+          <div class="space-y-4">
+            {data.faqs.map((faq) => (
+              <details class="card group p-6">
+                <summary class="cursor-pointer list-none font-semibold text-ink marker:hidden">
+                  {faq.q}
+                </summary>
+                <p class="prose-muted mt-4 leading-relaxed">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand
+    heading={`Planning a project in ${data.eyebrow}?`}
+    body="Tell us a little about it and we will come back to you with how we can help."
+  />
+</BaseLayout>

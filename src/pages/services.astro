@@ -22,10 +22,10 @@ const serviceList = {
     position: index + 1,
     item: {
       '@type': 'Service',
-      '@id': `${site.url}/services/#${service.id}`,
+      '@id': `${site.url}/services/${service.id}/#service`,
       name: service.data.title,
       description: service.data.summary,
-      url: `${site.url}/services/#${service.id}`,
+      url: `${site.url}/services/${service.id}/`,
       serviceType: service.data.title,
       provider: { '@id': `${site.url}/#organization` },
       areaServed: [
@@ -98,8 +98,18 @@ const accentPanel = {
                     aria-hidden="true"
                   />
                   <p class="eyebrow mb-2">{service.data.subtitle}</p>
-                  <h2 class="mb-4 text-2xl font-semibold">{service.data.title}</h2>
+                  <h2 class="mb-4 text-2xl font-semibold">
+                    <a href={`/services/${service.id}/`} class="hover:text-teal">
+                      {service.data.title}
+                    </a>
+                  </h2>
                   <p class="prose-muted leading-relaxed">{service.data.summary}</p>
+                  <a
+                    href={`/services/${service.id}/`}
+                    class="mt-6 inline-block text-sm font-semibold text-teal underline-offset-4 hover:underline"
+                  >
+                    More about {service.data.title.toLowerCase()}
+                  </a>
                 </div>
                 <div class="lg:col-span-2">
                   <div class={`rounded-xl p-6 ${accentPanel[service.data.accent]}`}>

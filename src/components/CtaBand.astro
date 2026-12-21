@@ -1,0 +1,26 @@
+---
+import Blob from '@/components/BlobShapes.astro'
+
+interface Props {
+  heading: string
+  body: string
+}
+
+const { heading, body } = Astro.props
+---
+
+<section class="relative overflow-hidden bg-teal py-24 text-on-teal lg:py-28">
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <Blob
+      name="teal"
+      class="blob-animate-1 absolute -right-20 -bottom-20 h-[400px] w-[400px] text-teal-light opacity-30"
+    />
+  </div>
+  <div class="relative z-10 mx-auto max-w-7xl px-6 text-center lg:px-8">
+    <h2 class="mx-auto max-w-2xl">{heading}</h2>
+    <p class="mx-auto mt-6 max-w-lg text-on-teal-muted">{body}</p>
+    <div class="mt-10">
+      <a href="/contact/" class="btn btn-on-teal">Get in Touch</a>
+    </div>
+  </div>
+</section>

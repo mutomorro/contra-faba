@@ -172,6 +172,46 @@
     max-width: 65ch;
   }
 
+  /* Long-form markdown body copy (service and location pages). */
+  .prose-body {
+    color: var(--color-ink-muted);
+    max-width: 68ch;
+    line-height: 1.75;
+  }
+  .prose-body > * + * {
+    margin-top: 1.25rem;
+  }
+  .prose-body h2 {
+    margin-top: 3rem;
+    margin-bottom: -0.25rem;
+    font-size: 1.5rem;
+    color: var(--color-ink);
+  }
+  .prose-body h3 {
+    margin-top: 2rem;
+    font-size: 1.125rem;
+    color: var(--color-ink);
+  }
+  .prose-body ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .prose-body li + li {
+    margin-top: 0.5rem;
+  }
+  .prose-body strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+  .prose-body a {
+    color: var(--color-teal);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-body a:hover {
+    color: var(--color-orange-text);
+  }
+
   .btn {
     display: inline-flex;
     align-items: center;
