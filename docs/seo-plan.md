@@ -81,30 +81,23 @@ no traffic because:
 - [x] Case-study meta descriptions are generated with `summary.slice(0, 155)`,
       which cuts off mid-word. Add an optional `metaDescription` field to the
       projects schema, or trim at a word boundary.
-- [ ] Add `Person` schema for Jamie (basic version done; add memberships and `sameAs` in `founder` in `src/lib/site.ts` once confirmed) (job title, any RICS or CIOB membership,
-      LinkedIn `sameAs`), and add `sameAs` links on the Organization (LinkedIn,
-      Companies House, RICS listing if there is one).
+- [x] `Person` schema for Jamie and Companies House `sameAs` on the
+      Organization (in `src/components/JsonLd.astro`). Still to add: the two
+      Google Business Profile URLs and the LinkedIn company page to `sameAs`.
 - [ ] Put `Service` schema on each new service page, and the `areaServed` of
       each location on its location page.
 - [ ] Link the case studies from the relevant service and location pages, and
       link them back the other way. At the moment the internal linking is flat.
 
 ### 2c. Local presence (outside the repo, and the most important item here)
-- [ ] **Google Business Profile.** Find out whether one exists for London or
-      Glasgow. **27 Old Gloucester Street WC1N 3AX is a well-known virtual-office
-      address.** Google's rules don't allow a verified profile at a virtual
-      office, and listings there are often suspended. Options:
-      - **Glasgow:** if Jamie works from a real address, verify it as a
-        *service-area business* with the address hidden, serving Glasgow,
-        Edinburgh, Lanarkshire, and so on. This is the most valuable single
-        action for the Scottish searches.
-      - **London:** if there is no staffed address, a service-area profile is
-        still possible from a real address, which need not be in London. Don't
-        verify the virtual office.
+- [ ] **Google Business Profiles.** Both offices are real addresses and both
+      already have a profile (confirmed 21 Dec 2026), so the job is to optimise
+      them. See §7. One check: 27 Old Gloucester Street WC1N 3AX is widely used
+      as a virtual-office address, which Google often flags. If that is the
+      address on the London profile, make sure it can show it is staffed (signage,
+      photos of the office), or switch the profile to a service-area business.
 - [ ] **Business-name, address and phone consistency.** List the business with
-      the same name, phone and city on: RICS Firms (if Jamie is RICS
-      registered, this ranks on page 1 for "quantity surveyor glasgow"),
-      Checkatrade, Yell, Houzz (architects and homeowners use it), Bark,
+      the same name, phone and city on: Checkatrade, Yell, Houzz (architects and homeowners use it), Bark,
       FreeIndex, and LinkedIn company page. Some of these directories rank
       above the firms themselves for the city searches.
 - [ ] **Reviews.** Ask the homeowners on the 7 case-study projects and the
@@ -160,10 +153,9 @@ specific to that place**:
   they affect cost timing, SBCC contracts compared with JCT, Glasgow tenement
   and sandstone villa work, and costs per m² in the Glasgow market.
 - **Edinburgh:** New Town and listed-building or conservation-area cost
-  premiums, City of Edinburgh planning, tenement and mews conversions. **But:**
-  only publish this page if Contra Faba really takes Edinburgh work and has, or
-  will soon have, a project or client there to show. Otherwise, cover Edinburgh
-  on the Scotland page.
+  premiums, City of Edinburgh planning, tenement and mews conversions.
+  Contra Faba has Edinburgh clients already (confirmed 21 Dec 2026), so this
+  page goes in the first batch.
 - **London:** basements and party-wall costs, the Victorian and Edwardian
   terrace renovations already in the portfolio (Battersea, Wandsworth,
   Hammersmith, Ravenscourt, Tufnell Park, Limehouse), and the London cost
@@ -213,13 +205,13 @@ these also makes the site more relevant to the city head terms over time.
 All seven have a one-paragraph summary and no body. They already appear in
 results for long-tail searches. Give each one 400–700 words:
 the brief, the budget challenge, what Contra Faba did (cost plan, tender,
-value engineering, valuations), a **specific number** ("value engineering saved
-£x / x%", "final account within x% of the tender"), and a quote from the client
-or architect. Credit and link the architect, because they will often link back.
+value engineering, valuations), and a quote from the client or architect if
+one can be had. No cost figures beyond the budget already shown: Jamie has
+ruled them out. Credit and link the architect, because they will often link back.
 
 ### 5b. Guides that answer what homeowners and architects ask
-One guide per month is enough. Each one should be something Jamie can write
-quickly from experience and that no generic site can match:
+**Deferred** (see §6: Jamie has no time to give, and generic guides won't
+rank). Kept here as the list to start from if that changes:
 
 1. *How much does a house renovation cost in London in 2027?* (cost per m² by
    spec level, from real projects)
@@ -244,7 +236,6 @@ in this sector:
   them in return.
 - **Contractor partners** (Hawksmore, Maro, Highline Homes, Oaktree, Eco
   Construction Scotland…): the same approach.
-- **Professional bodies:** RICS Firms, CIOB, BCIS listings.
 - **Trade and home press:** Homebuilding & Renovating, Houzz articles and local
   property journalists cite cost figures. The cost guides in §5b give them
   something to cite.
@@ -252,36 +243,59 @@ in this sector:
 
 ---
 
-## 6. Order of work
+## 6. Jamie's answers (21 December 2026) and what they change
 
-| When | What | Who |
+| Question | Answer | What it changes |
 |---|---|---|
-| Week 1 | GSC sitemaps · retitle all pages · schema fixes · analytics + privacy notice | Dev (this repo) |
-| Week 1 | Google Business Profile decision and set-up · RICS / directory listings | Jamie |
-| Weeks 2–3 | Split services into 7 pages · build location page template · London + Glasgow pages | Dev + Jamie for facts |
-| Weeks 2–4 | Rewrite the 7 case studies with numbers and quotes | Jamie (interview → draft) |
-| Month 2 | Scotland hub (+ Edinburgh if it's real) · homeowner / architect pages · first 2 guides | |
-| Months 2–6 | One guide a month · ask for a review after each project · ask partners for links | Jamie |
-| Every month | Check GSC: non-brand impressions, new queries, positions for the target set | |
+| Real addresses and Google Business Profiles? | Both offices are real, visitable addresses, and **both already have a Google Business Profile** | §2c becomes "optimise the two profiles", not "set them up". This is the quickest win on the list. |
+| RICS or other accreditation? | **No** | Drop RICS Firms. Never call the firm "chartered" anywhere. Directory listings and reviews have to carry the trust signal instead. |
+| Edinburgh? | **A real market, with clients already** | An Edinburgh page goes in the first batch, alongside London and Glasgow. Add an Edinburgh project to the case studies when one can be shown. |
+| South East: projects outside London? | *Not answered* | Until there are some, cover the South East on the London page. |
+| Figures and quotes in case studies? | **No figures.** Client quotes can be requested, but not yet confirmed | Case studies describe the scope, the challenge and Contra Faba's role in words, not numbers. Add quotes if and when they arrive. |
+| Unidentified logos? | To check. **More projects to add** as well | New projects need only photos and the facts already in the frontmatter (type, location, budget, role, status). |
+| Jamie's time for content? | **None** | The whole content plan changes. See below. |
 
-**What to expect.** Local SEO for a new, low-authority site takes time.
-Expect long-tail and case-study queries to move within 2–3 months, and the map
-pack within weeks of a verified profile with reviews. "Quantity surveyor
-Glasgow/London" on page one will take 6–12 months, and only if the links and
-reviews come in. Measure it by **non-brand impressions and enquiries**, not
-by total clicks.
+### Working without Jamie's time
 
----
+Every piece of writing is drafted *for* Jamie, never *by* him. His only job is
+to answer "is this right?". Three rules:
 
-## Questions for Jamie
-1. Is there a real (non-virtual) address in Glasgow or London that could verify
-   a Google Business Profile? Does a profile already exist?
-2. Is Jamie RICS, CIOB or otherwise accredited? Is Contra Faba on RICS Firms?
-3. Edinburgh: an actual market with work in hand, or an aspiration?
-4. South East: any named projects outside London?
-5. Can we use real figures in case studies (savings, final account against
-   tender)? Will clients give quotes and reviews?
-6. Which architects and contractors are the 12 unidentified logos? (Each is a
-   possible link.)
-7. How much time can Jamie give to content each month? That sets the pace of
-   §5.
+1. **Draft from what already exists.** The current site copy, the project
+   frontmatter, the photos, and general knowledge of how residential QS work runs
+   in London and Scotland (building warrants, SBCC and JCT contracts, tenement and
+   listed-building work). Nothing that claims a fact about Contra Faba that isn't
+   already on the site or confirmed.
+2. **Batch the approvals.** Send Jamie a batch of pages in one go, as a link, for
+   a single yes/no pass: about 15 minutes, once a month at most. Anything he can't
+   confirm gets cut, not guessed.
+3. **Facts in, not prose.** When a new project arrives, ask for photos plus the six
+   frontmatter facts. A voice note of a couple of minutes on "what was tricky about
+   this one" is a bonus, never a requirement.
+
+**Dropped or deferred:** the monthly guides in §5b. Without Jamie's own cost
+knowledge they would be generic, and generic articles won't rank against
+established firms. Revisit them if he ever has a quiet month. Location and
+service pages give far more return for the time.
+
+## 7. Revised order of work
+
+| When | What | Who | Jamie's time |
+|---|---|---|---|
+| ~~Week 1~~ | ~~Sitemap · titles · descriptions · schema · logo~~ **Done 21 Dec, live** | Dev | — |
+| Now | **Optimise both Google Business Profiles:** primary category "Quantity surveyor"; service areas (London & SE / Glasgow, Edinburgh, Scotland); services list; project photos; website links pointing at the matching location page; same name, address and phone as the site | James | None |
+| Now | Send the two profile URLs, to add to the site's structured data (`sameAs`) | James | None |
+| Now | Delete the two old 2020 sitemaps in Search Console | James | None |
+| Weeks 1–3 | Build 7 service pages and 3 location pages (London & SE, Glasgow, Edinburgh), plus a Scotland hub. Drafted from existing material | Dev + Claude | One 15-minute approval pass |
+| Weeks 1–3 | Directory listings with identical details: Checkatrade, Houzz, Yell, Bark, FreeIndex, LinkedIn company page | James | None |
+| Weeks 2–4 | Rewrite the 7 case studies in words (no figures). Add the new projects as they come in | Dev + Claude | Approval pass · photos and facts for new projects |
+| Ongoing | **Reviews:** a ready-to-send request email for each past and finished client, sent by Jamie or from the office inbox | Draft by Claude, sent by Jamie | ~1 minute per client |
+| Ongoing | Ask architect and contractor partners for a link from their project or collaborator pages | James | None |
+| Monthly | Check Search Console: non-brand impressions, new queries, positions for the target terms | James / Claude | None |
+
+## Still open
+- South East: any named projects outside London?
+- Who the 12 unidentified architect logos are, and the list of new projects.
+- Whether clients will give quotes and reviews.
+- The two Google Business Profile URLs, and whether the profiles' addresses
+  exactly match the site's (27 Old Gloucester Street WC1N 3AX for London; the
+  site shows no street address for Glasgow).
