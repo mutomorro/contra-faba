@@ -68,7 +68,36 @@ const services = defineCollection({
        * once real copy exists for it.
        */
       listOnServicesPage: z.boolean().default(true),
+      /** Title tag for /services/<slug>/. Brand suffix is added automatically. */
+      metaTitle: z.string(),
+      metaDescription: z.string(),
     }),
 })
 
-export const collections = { projects, services }
+/**
+ * Location pages, served at the site root: `quantity-surveyors-glasgow.md`
+ * becomes /quantity-surveyors-glasgow/. Each must carry material specific to
+ * its place; near-identical town-swapped pages are demoted by Google.
+ */
+const locations = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/locations' }),
+  schema: z.object({
+    /** H1 on the page. */
+    title: z.string(),
+    metaTitle: z.string(),
+    metaDescription: z.string(),
+    eyebrow: z.string(),
+    intro: z.string(),
+    /** Which office's phone number leads on this page. */
+    office: z.enum(['London', 'Glasgow']),
+    /** Project `location` values to show as case studies here. */
+    projectLocations: z.array(z.string()).default([]),
+    /** Places named in areaServed and the "areas we cover" list. */
+    areasCovered: z.array(z.string()).min(1),
+    /** Other location pages to link to, by file id. */
+    related: z.array(z.string()).default([]),
+    faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+  }),
+})
+
+export const collections = { projects, services, locations }

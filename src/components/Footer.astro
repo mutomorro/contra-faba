@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets'
 import { site, nav, offices } from '@/lib/site'
+import { areas } from '@/lib/areas'
 import logoWhite from '@/assets/brand/logo-white-trimmed.png'
 import costx from '@/assets/logos/costx-logo.png'
 import bcis from '@/assets/logos/bcis-logo.png'
@@ -80,6 +81,9 @@ const year = new Date().getFullYear()
           <div class="pt-2">
             27 Old Gloucester Street<br />London WC1N 3AX
           </div>
+          <div>
+            15 Candleriggs<br />Glasgow G1 1TQ
+          </div>
         </address>
       </div>
 
@@ -104,6 +108,24 @@ const year = new Date().getFullYear()
             }
           </ul>
         </nav>
+
+        <h2 class="mt-10 mb-6 text-xs font-semibold tracking-widest text-on-teal-dim uppercase">
+          Where We Work
+        </h2>
+        <ul class="flex flex-col gap-3">
+          {
+            areas.map((area) => (
+              <li>
+                <a
+                  href={area.href}
+                  class="text-sm text-on-teal-muted transition-colors hover:text-peach"
+                >
+                  {area.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </div>
   </div>

@@ -45,9 +45,9 @@ const graph: Record<string, unknown>[] = [
       jobTitle: 'Founder',
       worksFor: { '@id': orgId },
     },
-    // Companies House is the one public profile we can verify; add LinkedIn or
-    // a Google Business Profile URL here once they exist.
-    sameAs: [site.companiesHouseUrl],
+    // Companies House and the two Google Business Profiles; add LinkedIn here
+    // once there is a company page.
+    sameAs: [site.companiesHouseUrl, ...site.googleProfiles],
     priceRange: '££',
     address: {
       '@type': 'PostalAddress',

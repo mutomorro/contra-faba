@@ -1,0 +1,147 @@
+---
+import type { GetStaticPaths } from 'astro'
+import { Image } from 'astro:assets'
+import { getCollection, render, type CollectionEntry } from 'astro:content'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import PageHero from '@/components/PageHero.astro'
+import CtaBand from '@/components/CtaBand.astro'
+import { site, offices } from '@/lib/site'
+import { areas } from '@/lib/areas'
+
+interface Props {
+  service: CollectionEntry<'services'>
+  others: CollectionEntry<'services'>[]
+}
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const services = (
+    await getCollection('services', ({ data }) => data.listOnServicesPage)
+  ).sort((a, b) => a.data.order - b.data.order)
+  return services.map((service) => ({
+    params: { slug: service.id },
+    props: { service, others: services.filter((s) => s.id !== service.id) },
+  }))
+}
+
+const { service, others } = Astro.props
+const { data } = service
+const { Content } = await render(service)
+const pageUrl = `${site.url}/services/${service.id}/`
+
+const accentDot = { orange: 'bg-orange', teal: 'bg-teal', mustard: 'bg-mustard' }
+const accentPanel = { orange: 'bg-orange/5', teal: 'bg-teal/5', mustard: 'bg-mustard/10' }
+
+const serviceNode = {
+  '@type': 'Service',
+  '@id': `${pageUrl}#service`,
+  name: data.title,
+  description: data.metaDescription,
+  url: pageUrl,
+  serviceType: data.title,
+  provider: { '@id': `${site.url}/#organization` },
+  areaServed: areas.map((area) => ({ '@type': area.schemaType, name: area.schemaName })),
+}
+---
+
+<BaseLayout
+  title={data.metaTitle}
+  description={data.metaDescription}
+  jsonLd={[serviceNode]}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services/' },
+    { name: data.title, path: `/services/${service.id}/` },
+  ]}
+>
+  <PageHero eyebrow={data.subtitle} title={data.title}>
+    {data.summary}
+  </PageHero>
+
+  <section class="bg-cream py-20 lg:py-28">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-16 px-6 lg:grid-cols-3 lg:px-8">
+      <article class="prose-body lg:col-span-2">
+        {
+          data.illustration && (
+            <Image
+              src={data.illustration}
+              alt={data.illustrationAlt ?? data.title}
+              widths={[600, 900, 1400]}
+              sizes="(min-width: 1024px) 800px, 100vw"
+              class="mb-12 h-64 w-full rounded-3xl object-cover md:h-80"
+            />
+          )
+        }
+        <Content />
+      </article>
+
+      <aside class="space-y-8">
+        <div class={`rounded-xl p-8 ${accentPanel[data.accent]}`}>
+          <h2 class="eyebrow mb-4 text-xs">What&rsquo;s included</h2>
+          <ul class="space-y-3">
+            {
+              data.includes.map((item) => (
+                <li class="flex items-start gap-3 text-sm">
+                  <span
+                    class={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${accentDot[data.accent]}`}
+                    aria-hidden="true"
+                  />
+                  <span class="text-ink-muted">{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="card p-8">
+          <h2 class="eyebrow mb-4 text-xs">Where we work</h2>
+          <ul class="space-y-3 text-sm">
+            {
+              areas.map((area) => (
+                <li>
+                  <a href={area.href} class="text-teal underline-offset-4 hover:underline">
+                    {area.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <ul class="mt-6 space-y-2 border-t border-ink/10 pt-6 text-sm">
+            {
+              offices.map((office) => (
+                <li class="text-ink-muted">
+                  {office.city}{' '}
+                  <a href={`tel:${office.phoneHref}`} class="text-ink hover:text-teal">
+                    {office.phone}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="card p-8">
+          <h2 class="eyebrow mb-4 text-xs">Other services</h2>
+          <ul class="space-y-3 text-sm">
+            {
+              others.map((other) => (
+                <li>
+                  <a
+                    href={`/services/${other.id}/`}
+                    class="text-teal underline-offset-4 hover:underline"
+                  >
+                    {other.data.title}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Talk to us about your project"
+    body="Tell us what you are planning and where, and we will suggest the right level of cost support for it."
+  />
+</BaseLayout>
