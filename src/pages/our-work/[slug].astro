@@ -35,7 +35,7 @@ const pageTitle = `${data.title}, ${data.location} - Case Study`
 
 // Lead with the facts a prospective client scans for, then the story. Cut at a
 // word boundary rather than mid-word.
-const description = fitDescription(
+const description = data.metaDescription ?? fitDescription(
   `${data.projectType} in ${data.location}, ${data.budget} budget. ${data.summary}`
 )
 

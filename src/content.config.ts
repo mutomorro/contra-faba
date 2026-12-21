@@ -20,6 +20,8 @@ const projects = defineCollection({
       role: z.string(),
       status: z.enum(['pre-construction', 'in-progress', 'completed']),
       summary: z.string(),
+      /** Search-result snippet, ~150 characters. Falls back to a trimmed summary. */
+      metaDescription: z.string().optional(),
       /** Which client group commissioned the work — reserved for future filtering. */
       clientType: z.enum(['architects', 'contractors', 'homeowners']),
       featured: z.boolean().default(false),

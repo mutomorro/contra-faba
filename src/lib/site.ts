@@ -16,7 +16,7 @@ export const site = {
   url: 'https://contrafaba.com',
   tagline: 'Cost consultants for the construction industry',
   description:
-    'Cost consultants for the construction industry. Working across London, the South East and Scotland for architects, contractors and home owners.',
+    'Quantity surveyors and cost consultants for homeowners, architects and contractors in London, the South East and Scotland, with offices in London and Glasgow.',
   companyNumber: '12848166',
   companyJurisdiction: 'England & Wales',
   companiesHouseUrl:
